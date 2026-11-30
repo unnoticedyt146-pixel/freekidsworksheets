@@ -57,11 +57,19 @@
     </div>
   </header>
 
-  <!-- Top Adsterra 728x90 Banner -->
-  <div class="no-print max-w-4xl mx-auto px-4 pt-4 text-center">
-    <div class="min-h-[90px] bg-white border border-dashed border-slate-300 rounded-lg flex items-center justify-center text-xs text-slate-400">
-      <!-- PASTE YOUR ADSTERRA 728x90 BANNER SCRIPT HERE -->
-      Advertisement Space (728x90)
+  <!-- Adsterra 728x90 Top Banner -->
+  <div class="no-print max-w-4xl mx-auto px-4 pt-4 flex justify-center overflow-x-auto">
+    <div class="min-h-[90px] flex items-center justify-center">
+      <script>
+        atOptions = {
+          'key' : '09fb9dcf9614c1344cae65e6d23a4bdc',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/09fb9dcf9614c1344cae65e6d23a4bdc"></script>
     </div>
   </div>
 
@@ -128,10 +136,18 @@
         </div>
 
         <!-- Adsterra 300x250 Sidebar Banner -->
-        <div class="pt-2">
-          <div class="min-h-[250px] bg-slate-50 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400">
-            <!-- PASTE YOUR ADSTERRA 300x250 BANNER SCRIPT HERE -->
-            Advertisement Space (300x250)
+        <div class="pt-2 flex justify-center">
+          <div class="min-h-[250px] flex items-center justify-center">
+            <script>
+              atOptions = {
+                'key' : 'e4656639ccaa648cf696b4e00c0f588c',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/e4656639ccaa648cf696b4e00c0f588c"></script>
           </div>
         </div>
       </div>
@@ -175,7 +191,6 @@
     const primaryLines = document.getElementById('primaryLines');
     const solidModel = document.getElementById('solidModel');
 
-    // Populate A-Z Dropdown
     Object.keys(PHONICS).forEach(ch => {
       const opt = document.createElement('option');
       opt.value = ch;
@@ -215,7 +230,6 @@
       out += `<rect x="28" y="28" width="738" height="1067" rx="18" fill="none" stroke="#94a3b8" stroke-width="2.5" />`;
       out += `<rect x="36" y="36" width="722" height="1051" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6,6" />`;
 
-      // Header
       out += `<text x="65" y="80" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#334155">Name: _________________________</text>`;
       out += `<text x="520" y="80" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#334155">Date: ______________</text>`;
 
@@ -224,14 +238,12 @@
         const lo = up.toLowerCase();
         const word = PHONICS[up];
 
-        // Showcase Banner Box
         out += `<rect x="65" y="105" width="664" height="125" rx="16" fill="#eef2ff" stroke="#c7d2fe" stroke-width="2" />`;
         out += `<circle cx="145" cy="167" r="46" fill="#4f46e5" />`;
         out += `<text x="145" y="184" text-anchor="middle" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="48" font-weight="bold" fill="#ffffff">${up}${lo}</text>`;
         out += `<text x="225" y="158" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="34" font-weight="bold" fill="#1e293b">${up} is for ${word}</text>`;
         out += `<text x="225" y="192" font-family="Arial, sans-serif" font-size="16" fill="#475569">Say the sound of letter "${up}", then trace the letters carefully below!</text>`;
 
-        // 6 Practice Rows
         const rowConfigs = [];
         if (caseOption.value === 'upper') {
           rowConfigs.push(up, up, up, up, up, word);
@@ -262,7 +274,6 @@
         });
 
       } else {
-        // Full A-Z Overview Sheet (9 rows x 3 columns)
         out += `<text x="397" y="122" text-anchor="middle" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="22" font-weight="bold" fill="#4f46e5">Complete A–Z Alphabet Tracing Practice</text>`;
         const letters = Object.keys(PHONICS);
         const startY = 200;
@@ -327,6 +338,8 @@
 
     renderAlphabet();
   </script>
-  <!-- PASTE YOUR ADSTERRA SOCIAL BAR SCRIPT RIGHT BEFORE CLOSING BODY TAG -->
+
+  <!-- Adsterra Social Bar -->
+  <script data-cfasync="false" src="https://bauval.org/14/c7a54bce1e9efbb07fb72e026eeef2c1"></script>
 </body>
 </html>

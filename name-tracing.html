@@ -8,11 +8,9 @@
   <meta name="keywords" content="custom name tracing worksheet generator, free name tracing pdf, preschool name practice sheet, kindergarten handwriting generator, dotted name tracing" />
   <link rel="canonical" href="https://freekidsworksheets.pages.dev/name-tracing.html" />
 
-  <!-- Tailwind CSS & jsPDF (for 300 DPI A4 PDF Download) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-  <!-- JSON-LD Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -29,20 +27,10 @@
   </script>
 
   <style>
-    /* Clean Print Rules: Prints ONLY the A4 Worksheet at Full Page */
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 0;
-      }
-      body {
-        background: #ffffff !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
       #printWrapper {
         display: block !important;
         width: 210mm !important;
@@ -78,11 +66,19 @@
     </div>
   </header>
 
-  <!-- Top Adsterra 728x90 Banner -->
-  <div class="no-print max-w-4xl mx-auto px-4 pt-4 text-center">
-    <div class="min-h-[90px] bg-white border border-dashed border-slate-300 rounded-lg flex items-center justify-center text-xs text-slate-400">
-      <!-- PASTE YOUR ADSTERRA 728x90 BANNER SCRIPT HERE -->
-      Advertisement Space (728x90)
+  <!-- Adsterra 728x90 Top Banner -->
+  <div class="no-print max-w-4xl mx-auto px-4 pt-4 flex justify-center overflow-x-auto">
+    <div class="min-h-[90px] flex items-center justify-center">
+      <script>
+        atOptions = {
+          'key' : '09fb9dcf9614c1344cae65e6d23a4bdc',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/09fb9dcf9614c1344cae65e6d23a4bdc"></script>
     </div>
   </div>
 
@@ -104,7 +100,7 @@
           <input
             id="nameInput"
             type="text"
-            value="Emma Grace"
+            value="Emma"
             maxlength="45"
             placeholder="e.g. Noah, Sophia, Liam"
             class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -150,8 +146,12 @@
 
         <div class="space-y-2 pt-1">
           <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+            <input id="repeatAcrossLine" type="checkbox" checked class="rounded text-indigo-600 w-4 h-4" />
+            <span>Repeat short names/words across each line</span>
+          </label>
+          <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
             <input id="solidTopRow" type="checkbox" checked class="rounded text-indigo-600 w-4 h-4" />
-            <span>Make Row 1 solid (as a visual model)</span>
+            <span>Make first word/row solid (as a visual model)</span>
           </label>
           <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
             <input id="showHeader" type="checkbox" checked class="rounded text-indigo-600 w-4 h-4" />
@@ -174,10 +174,18 @@
         </div>
 
         <!-- Adsterra 300x250 Sidebar Banner -->
-        <div class="pt-2">
-          <div class="min-h-[250px] bg-slate-50 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400">
-            <!-- PASTE YOUR ADSTERRA 300x250 BANNER SCRIPT HERE -->
-            Advertisement Space (300x250)
+        <div class="pt-2 flex justify-center">
+          <div class="min-h-[250px] flex items-center justify-center">
+            <script>
+              atOptions = {
+                'key' : 'e4656639ccaa648cf696b4e00c0f588c',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/e4656639ccaa648cf696b4e00c0f588c"></script>
           </div>
         </div>
       </div>
@@ -185,7 +193,6 @@
       <!-- Right Live A4 Preview Panel -->
       <div class="lg:col-span-7 flex justify-center">
         <div id="printWrapper" class="bg-white shadow-xl border border-slate-300 rounded-lg overflow-hidden w-full max-w-[620px]">
-          <!-- A4 Aspect Ratio SVG (794 x 1123 at 96 DPI) -->
           <svg id="worksheetSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" class="w-full h-auto block bg-white"></svg>
         </div>
       </div>
@@ -199,7 +206,7 @@
       </p>
       <h3 class="text-base font-bold text-slate-800">Tips for Best Handwriting Practice</h3>
       <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-        <li>Keep <strong>Row 1 solid</strong> so beginners can see proper letter formation before tracing.</li>
+        <li>Keep <strong>first word/row solid</strong> so beginners can see proper letter formation before tracing.</li>
         <li>Use a thick triangular pencil or crayon for toddlers and Pre-K learners.</li>
         <li>Leave the <strong>bottom row blank</strong> so kids can try writing their name independently from memory.</li>
         <li>Laminate the printed A4 sheet and use a dry-erase marker for reusable daily practice!</li>
@@ -218,6 +225,7 @@
     const lineStyle = document.getElementById('lineStyle');
     const rowCount = document.getElementById('rowCount');
     const fontSize = document.getElementById('fontSize');
+    const repeatAcrossLine = document.getElementById('repeatAcrossLine');
     const solidTopRow = document.getElementById('solidTopRow');
     const showHeader = document.getElementById('showHeader');
     const lastBlankRow = document.getElementById('lastBlankRow');
@@ -228,8 +236,19 @@
       }[c]));
     }
 
+    function getTextStyleAttrs(isSolid, style) {
+      if (isSolid) return `fill="#1e293b" stroke="none"`;
+      if (style === 'dotted') {
+        return `fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="3.2, 3.5" stroke-linecap="round"`;
+      }
+      if (style === 'outline') {
+        return `fill="none" stroke="#475569" stroke-width="1.4"`;
+      }
+      return `fill="#cbd5e1" stroke="none"`;
+    }
+
     function renderWorksheet() {
-      const rawText = nameInput.value.trim() || 'Emma Grace';
+      const rawText = nameInput.value.trim() || 'Emma';
       const words = rawText.includes(',')
         ? rawText.split(',').map(w => w.trim()).filter(Boolean)
         : [rawText];
@@ -241,6 +260,7 @@
 
       const style = traceStyle.value;
       const guide = lineStyle.value;
+      const shouldRepeat = repeatAcrossLine.checked;
       const hasSolidTop = solidTopRow.checked;
       const hasHeader = showHeader.checked;
       const hasBlankLast = lastBlankRow.checked;
@@ -254,7 +274,6 @@
 
       let startY = 95;
 
-      // Optional Name & Date Header
       if (hasHeader) {
         out += `<text x="65" y="82" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#334155">Name: _________________________</text>`;
         out += `<text x="515" y="82" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#334155">Date: ______________</text>`;
@@ -268,11 +287,10 @@
 
       for (let i = 0; i < rows; i++) {
         const currentWord = words[i % words.length];
-        // Auto-fit font size for very long names so text never overflows margins
-        const maxAllowedWidth = 650;
-        const estimatedCharWidth = baseSize * 0.58;
+        const maxAllowedWidth = 645;
+        const estimatedCharWidth = baseSize * 0.60;
         const fittedSize = (currentWord.length * estimatedCharWidth > maxAllowedWidth)
-          ? Math.floor(maxAllowedWidth / (currentWord.length * 0.58))
+          ? Math.floor(maxAllowedWidth / (currentWord.length * 0.60))
           : baseSize;
 
         const baselineY = startY + i * rowSpacing + fittedSize * 0.85;
@@ -281,43 +299,36 @@
 
         // Draw Handwriting Guide Lines
         if (guide === 'primary') {
-          // Top Blue Line
           out += `<line x1="65" y1="${topLineY}" x2="729" y2="${topLineY}" stroke="#60a5fa" stroke-width="1.6" />`;
-          // Middle Dashed Red Line
           out += `<line x1="65" y1="${midLineY}" x2="729" y2="${midLineY}" stroke="#f87171" stroke-width="1.4" stroke-dasharray="6,6" />`;
-          // Bottom Solid Blue Baseline
           out += `<line x1="65" y1="${baselineY}" x2="729" y2="${baselineY}" stroke="#3b82f6" stroke-width="1.8" />`;
         } else if (guide === 'single') {
           out += `<line x1="65" y1="${baselineY}" x2="729" y2="${baselineY}" stroke="#64748b" stroke-width="1.8" />`;
         }
 
-        // Skip text on last row if "blank solo row" is checked
         if (hasBlankLast && i === rows - 1 && rows > 2) {
           continue;
         }
 
-        // Text Styling (Solid Top Model vs Tracing Style)
-        let textAttrs = '';
-        if (hasSolidTop && i === 0) {
-          textAttrs = `fill="#1e293b" stroke="none"`;
-        } else if (style === 'dotted') {
-          textAttrs = `fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="3.2, 3.5" stroke-linecap="round"`;
-        } else if (style === 'outline') {
-          textAttrs = `fill="none" stroke="#475569" stroke-width="1.4"`;
-        } else {
-          textAttrs = `fill="#cbd5e1" stroke="none"`;
-        }
+        const wordEstWidth = currentWord.length * (fittedSize * 0.60);
+        const minGap = 42;
+        const repeats = shouldRepeat
+          ? Math.max(1, Math.min(7, Math.floor((maxAllowedWidth + minGap) / (wordEstWidth + minGap))))
+          : 1;
+        const colStep = maxAllowedWidth / repeats;
 
-        out += `<text x="75" y="${baselineY - 2}" font-family="'Arial Rounded MT Bold', 'Comic Sans MS', Arial, sans-serif" font-size="${fittedSize}" font-weight="bold" letter-spacing="3" ${textAttrs}>${escapeXml(currentWord)}</text>`;
+        for (let r = 0; r < repeats; r++) {
+          const xPos = 75 + r * colStep;
+          const isSolid = hasSolidTop && (i === 0 || (repeats > 1 && r === 0));
+          const attrs = getTextStyleAttrs(isSolid, style);
+          out += `<text x="${xPos}" y="${baselineY - 2}" font-family="'Arial Rounded MT Bold', 'Comic Sans MS', Arial, sans-serif" font-size="${fittedSize}" font-weight="bold" letter-spacing="2" ${attrs}>${escapeXml(currentWord)}</text>`;
+        }
       }
 
-      // Subtle Printable Footer + KDP Book Credit
       out += `<text x="397" y="1076" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748b">FreeKidsWorksheets.pages.dev  •  More fun learning in "My First ABC Adventure" by N. H. Hasan</text>`;
-
       svg.innerHTML = out;
     }
 
-    // Export High-Resolution 300 DPI A4 PDF via Canvas + jsPDF
     function downloadPdf() {
       const btn = document.getElementById('downloadPdfBtn');
       const originalText = btn.innerHTML;
@@ -331,7 +342,6 @@
 
       const img = new Image();
       img.onload = function () {
-        // 300 DPI A4 dimensions: 2480 x 3508 px
         const canvas = document.createElement('canvas');
         canvas.width = 2480;
         canvas.height = 3508;
@@ -358,16 +368,15 @@
       img.src = url;
     }
 
-    // Live Event Listeners
-    [nameInput, traceStyle, lineStyle, rowCount, fontSize, solidTopRow, showHeader, lastBlankRow].forEach(el => {
+    [nameInput, traceStyle, lineStyle, rowCount, fontSize, repeatAcrossLine, solidTopRow, showHeader, lastBlankRow].forEach(el => {
       el.addEventListener('input', renderWorksheet);
       el.addEventListener('change', renderWorksheet);
     });
 
-    // Initial Render
     renderWorksheet();
   </script>
 
-  <!-- PASTE YOUR ADSTERRA SOCIAL BAR SCRIPT RIGHT BEFORE CLOSING BODY TAG -->
+  <!-- Adsterra Social Bar -->
+  <script data-cfasync="false" src="https://bauval.org/14/c7a54bce1e9efbb07fb72e026eeef2c1"></script>
 </body>
 </html>

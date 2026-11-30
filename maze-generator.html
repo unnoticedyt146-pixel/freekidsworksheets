@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Printable Kids Maze Generator – Custom Puzzle PDF Maker</title>
+  <meta name="description" content="Create unlimited free printable kids maze worksheets in seconds! Choose Easy, Medium, or Hard difficulty with solution paths and download A4 PDFs." />
+  <meta name="keywords" content="free kids maze generator, printable mazes for kids pdf, preschool maze worksheets, kindergarten brain puzzles, easy printable mazes" />
+  <link rel="canonical" href="https://freekidsworksheets.pages.dev/maze-generator.html" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Free Printable Kids Maze Generator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <style>
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      #printWrapper {
+        display: block !important;
+        width: 210mm !important;
+        height: 296mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      #worksheetSvg { width: 210mm !important; height: 296mm !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased">
+
+  <!-- Navbar -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-extrabold text-indigo-600">
+        <span class="bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-base">ABC</span>
+        <span>FreeKidsWorksheets</span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-4 text-sm font-semibold text-slate-600">
+        <a href="name-tracing.html" class="hover:text-indigo-600 transition">Name Tracing</a>
+        <a href="alphabet-tracing.html" class="hover:text-indigo-600 transition">Alphabet A–Z</a>
+        <a href="number-tracing.html" class="hover:text-indigo-600 transition">Numbers 1–100</a>
+        <a href="math-worksheets.html" class="hover:text-indigo-600 transition">Kids Math</a>
+        <a href="word-search.html" class="hover:text-indigo-600 transition">Word Search</a>
+        <a href="maze-generator.html" class="text-indigo-600 font-bold">Kids Mazes</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Adsterra 728x90 Top Banner -->
+  <div class="no-print max-w-4xl mx-auto px-4 pt-4 flex justify-center overflow-x-auto">
+    <div class="min-h-[90px] flex items-center justify-center">
+      <script>
+        atOptions = {
+          'key' : '09fb9dcf9614c1344cae65e6d23a4bdc',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/09fb9dcf9614c1344cae65e6d23a4bdc"></script>
+    </div>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <div class="no-print mb-6">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Printable Kids Maze Generator</h1>
+      <p class="text-slate-600 text-sm mt-1">Generate unlimited printable mazes for Preschool, Kindergarten, and elementary kids in one click.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Controls -->
+      <div class="no-print lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div>
+          <label for="mazeDifficulty" class="block text-sm font-bold text-slate-800 mb-1">Maze Difficulty Level</label>
+          <select id="mazeDifficulty" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white font-semibold">
+            <option value="8" selected>Easy (8 × 8 Grid – Ages 4–6)</option>
+            <option value="12">Medium (12 × 12 Grid – Ages 6–8)</option>
+            <option value="16">Hard (16 × 16 Grid – Ages 8+)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="mazeTheme" class="block text-xs font-bold text-slate-700 mb-1">Adventure Story Theme</label>
+          <select id="mazeTheme" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm bg-white font-medium">
+            <option value="bunny" selected>Help the Bunny Find the Carrot!</option>
+            <option value="rocket">Guide the Rocket to the Star!</option>
+            <option value="puppy">Help the Puppy Reach the Bone!</option>
+            <option value="classic">Find the Path from START to FINISH!</option>
+          </select>
+        </div>
+
+        <div class="pt-1">
+          <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+            <input id="showSolution" type="checkbox" class="rounded text-indigo-600 w-4 h-4" />
+            <span>Show Solution Path (for Answer Key)</span>
+          </label>
+        </div>
+
+        <button onclick="buildMaze()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-extrabold py-2.5 px-4 rounded-xl shadow-sm transition">
+          🔄 Generate New Maze
+        </button>
+
+        <div class="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="window.print()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition">
+            🖨️ Print Maze
+          </button>
+          <button id="downloadPdfBtn" onclick="downloadPdf()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition">
+            ⬇️ Download PDF
+          </button>
+        </div>
+
+        <!-- Adsterra 300x250 Sidebar Banner -->
+        <div class="pt-2 flex justify-center">
+          <div class="min-h-[250px] flex items-center justify-center">
+            <script>
+              atOptions = {
+                'key' : 'e4656639ccaa648cf696b4e00c0f588c',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/e4656639ccaa648cf696b4e00c0f588c"></script>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live A4 Preview -->
+      <div class="lg:col-span-7 flex justify-center">
+        <div id="printWrapper" class="bg-white shadow-xl border border-slate-300 rounded-lg overflow-hidden w-full max-w-[620px]">
+          <svg id="worksheetSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" class="w-full h-auto block bg-white"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Guide -->
+    <section class="no-print bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-10 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">Why Printable Mazes Are Great for Brain Development</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Solving pencil-and-paper mazes improves hand-eye coordination, visual-spatial planning, and patience in young learners. Start preschoolers on the <strong>Easy 8 × 8 Grid</strong> with thick pathways, and level up to <strong>Medium</strong> or <strong>Hard</strong> as their confidence grows.
+      </p>
+    </section>
+  </main>
+
+  <footer class="no-print bg-white border-t border-slate-200 py-6 mt-10 text-center text-xs text-slate-500">
+    <p>© 2026 FreeKidsWorksheets.pages.dev – Free Printable Kids Learning Worksheets.</p>
+  </footer>
+
+  <script>
+    const THEMES = {
+      bunny: { title: 'Help the Bunny Find the Carrot!', startLabel: 'BUNNY', endLabel: 'CARROT' },
+      rocket: { title: 'Guide the Rocket to the Star!', startLabel: 'ROCKET', endLabel: 'STAR' },
+      puppy: { title: 'Help the Puppy Reach the Bone!', startLabel: 'PUPPY', endLabel: 'BONE' },
+      classic: { title: 'Find the Path from START to FINISH!', startLabel: 'START', endLabel: 'FINISH' }
+    };
+
+    const svg = document.getElementById('worksheetSvg');
+    const mazeDifficulty = document.getElementById('mazeDifficulty');
+    const mazeTheme = document.getElementById('mazeTheme');
+    const showSolution = document.getElementById('showSolution');
+
+    let currentMaze = null;
+
+    function buildMaze() {
+      const n = parseInt(mazeDifficulty.value, 10);
+      const grid = Array.from({ length: n }, (_, r) =>
+        Array.from({ length: n }, (_, c) => ({
+          r, c,
+          top: true, right: true, bottom: true, left: true,
+          visited: false
+        }))
+      );
+
+      // Recursive Backtracker Maze Generation
+      const stack = [grid[0][0]];
+      grid[0][0].visited = true;
+
+      while (stack.length > 0) {
+        const curr = stack[stack.length - 1];
+        const neighbors = [];
+
+        if (curr.r > 0 && !grid[curr.r - 1][curr.c].visited) neighbors.push({ cell: grid[curr.r - 1][curr.c], dir: 'top' });
+        if (curr.c < n - 1 && !grid[curr.r][curr.c + 1].visited) neighbors.push({ cell: grid[curr.r][curr.c + 1], dir: 'right' });
+        if (curr.r < n - 1 && !grid[curr.r + 1][curr.c].visited) neighbors.push({ cell: grid[curr.r + 1][curr.c], dir: 'bottom' });
+        if (curr.c > 0 && !grid[curr.r][curr.c - 1].visited) neighbors.push({ cell: grid[curr.r][curr.c - 1], dir: 'left' });
+
+        if (neighbors.length > 0) {
+          const next = neighbors[Math.floor(Math.random() * neighbors.length)];
+          if (next.dir === 'top') { curr.top = false; next.cell.bottom = false; }
+          if (next.dir === 'right') { curr.right = false; next.cell.left = false; }
+          if (next.dir === 'bottom') { curr.bottom = false; next.cell.top = false; }
+          if (next.dir === 'left') { curr.left = false; next.cell.right = false; }
+          next.cell.visited = true;
+          stack.push(next.cell);
+        } else {
+          stack.pop();
+        }
+      }
+
+      // Open entrance (top-left) and exit (bottom-right)
+      grid[0][0].left = false;
+      grid[n - 1][n - 1].right = false;
+
+      // Find exact solution path via BFS
+      const queue = [[{ r: 0, c: 0 }]];
+      const seen = new Set(['0,0']);
+      let solutionPath = [];
+
+      while (queue.length > 0) {
+        const path = queue.shift();
+        const { r, c } = path[path.length - 1];
+        if (r === n - 1 && c === n - 1) {
+          solutionPath = path;
+          break;
+        }
+        const cell = grid[r][c];
+        const moves = [];
+        if (!cell.top && r > 0) moves.push({ r: r - 1, c });
+        if (!cell.right && c < n - 1) moves.push({ r, c: c + 1 });
+        if (!cell.bottom && r < n - 1) moves.push({ r: r + 1, c });
+        if (!cell.left && c > 0) moves.push({ r, c: c - 1 });
+
+        for (const m of moves) {
+          const key = `${m.r},${m.c}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            queue.push([...path, m]);
+          }
+        }
+      }
+
+      currentMaze = { n, grid, solutionPath };
+      renderMaze();
+    }
+
+    function renderMaze() {
+      if (!currentMaze) return;
+      const { n, grid, solutionPath } = currentMaze;
+      const theme = THEMES[mazeTheme.value];
+
+      let out = `<rect x="0" y="0" width="794" height="1123" fill="#ffffff" />`;
+      out += `<rect x="28" y="28" width="738" height="1067" rx="18" fill="none" stroke="#94a3b8" stroke-width="2.5" />`;
+      out += `<rect x="36" y="36" width="722" height="1051" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6,6" />`;
+
+      // Header
+      out += `<text x="65" y="80" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#334155">Name: _________________________</text>`;
+      out += `<text x="520" y="80" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#334155">Date: ______________</text>`;
+      out += `<text x="397" y="132" text-anchor="middle" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="25" font-weight="bold" fill="#4f46e5">${theme.title}</text>`;
+      out += `<text x="397" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#64748b">Draw a line through the open paths without crossing any walls!</text>`;
+
+      // Maze Dimensions
+      const mazeSize = 580;
+      const cellSize = mazeSize / n;
+      const startX = (794 - mazeSize) / 2;
+      const startY = 250;
+      const wallWidth = n === 8 ? 5 : (n === 12 ? 3.8 : 3);
+
+      // Start Badge (Top-Left above/left of entrance)
+      out += `<rect x="${startX}" y="${startY - 54}" width="118" height="36" rx="18" fill="#10b981" />`;
+      out += `<text x="${startX + 59}" y="${startY - 31}" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">▶ ${theme.startLabel}</text>`;
+      out += `<path d="M ${startX - 24} ${startY + cellSize / 2} L ${startX - 4} ${startY + cellSize / 2}" stroke="#10b981" stroke-width="4" stroke-linecap="round" />`;
+
+      // Finish Badge (Bottom-Right below exit)
+      out += `<rect x="${startX + mazeSize - 118}" y="${startY + mazeSize + 18}" width="118" height="36" rx="18" fill="#ef4444" />`;
+      out += `<text x="${startX + mazeSize - 59}" y="${startY + mazeSize + 41}" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">★ ${theme.endLabel}</text>`;
+      out += `<path d="M ${startX + mazeSize + 4} ${startY + mazeSize - cellSize / 2} L ${startX + mazeSize + 24} ${startY + mazeSize - cellSize / 2}" stroke="#ef4444" stroke-width="4" stroke-linecap="round" />`;
+
+      // Optional Solution Path
+      if (showSolution.checked && solutionPath.length > 0) {
+        const pts = solutionPath.map(p => {
+          const cx = startX + p.c * cellSize + cellSize / 2;
+          const cy = startY + p.r * cellSize + cellSize / 2;
+          return `${cx},${cy}`;
+        }).join(' ');
+        out += `<polyline points="${pts}" fill="none" stroke="#f59e0b" stroke-width="${Math.max(3, cellSize * 0.22)}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8,6" opacity="0.85" />`;
+      }
+
+      // Draw Maze Walls
+      let wallsPath = '';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const cell = grid[r][c];
+          const x1 = startX + c * cellSize;
+          const y1 = startY + r * cellSize;
+          const x2 = x1 + cellSize;
+          const y2 = y1 + cellSize;
+
+          if (cell.top) wallsPath += `M ${x1} ${y1} L ${x2} ${y1} `;
+          if (cell.right) wallsPath += `M ${x2} ${y1} L ${x2} ${y2} `;
+          if (cell.bottom) wallsPath += `M ${x1} ${y2} L ${x2} ${y2} `;
+          if (cell.left) wallsPath += `M ${x1} ${y1} L ${x1} ${y2} `;
+        }
+      }
+      out += `<path d="${wallsPath}" stroke="#1e293b" stroke-width="${wallWidth}" stroke-linecap="round" fill="none" />`;
+
+      // Star Encouragement Footer
+      out += `<text x="397" y="965" text-anchor="middle" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="18" font-weight="bold" fill="#475569">Great Job! Color the ${theme.startLabel.toLowerCase()} and ${theme.endLabel.toLowerCase()} badges when you finish!</text>`;
+      out += `<text x="397" y="1076" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748b">FreeKidsWorksheets.pages.dev  •  Free Printable Kids Mazes & Activity Sheets</text>`;
+
+      svg.innerHTML = out;
+    }
+
+    function downloadPdf() {
+      const btn = document.getElementById('downloadPdfBtn');
+      const orig = btn.innerHTML;
+      btn.innerHTML = '⏳ Generating...';
+      btn.disabled = true;
+
+      const svgStr = new XMLSerializer().serializeToString(svg);
+      const url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }));
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 2480;
+        canvas.height = 3508;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
+        pdf.save(`kids-printable-maze-${mazeDifficulty.value}x${mazeDifficulty.value}.pdf`);
+
+        URL.revokeObjectURL(url);
+        btn.innerHTML = orig;
+        btn.disabled = false;
+      };
+      img.src = url;
+    }
+
+    mazeDifficulty.addEventListener('change', buildMaze);
+    mazeTheme.addEventListener('change', renderMaze);
+    showSolution.addEventListener('change', renderMaze);
+
+    buildMaze();
+  </script>
+
+  <!-- Adsterra Social Bar -->
+  <script data-cfasync="false" src="https://bauval.org/14/c7a54bce1e9efbb07fb72e026eeef2c1"></script>
+</body>
+</html>

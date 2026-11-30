@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Kids Math Worksheet Generator – Addition, Subtraction & Counting PDF</title>
+  <meta name="description" content="Create unlimited printable kids math worksheets for Preschool, Kindergarten, and Grades 1-2. Auto-randomized picture counting, addition, and subtraction sheets with answer keys." />
+  <meta name="keywords" content="free kids math worksheets, printable addition worksheets, kindergarten counting pdf, subtraction worksheet generator, preschool math printables" />
+  <link rel="canonical" href="https://freekidsworksheets.pages.dev/math-worksheets.html" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Free Kids Math & Counting Worksheet Generator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <style>
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      #printWrapper {
+        display: block !important;
+        width: 210mm !important;
+        height: 296mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      #worksheetSvg { width: 210mm !important; height: 296mm !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased">
+
+  <!-- Navbar -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-extrabold text-indigo-600">
+        <span class="bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-base">ABC</span>
+        <span>FreeKidsWorksheets</span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-4 text-sm font-semibold text-slate-600">
+        <a href="name-tracing.html" class="hover:text-indigo-600 transition">Name Tracing</a>
+        <a href="alphabet-tracing.html" class="hover:text-indigo-600 transition">Alphabet A–Z</a>
+        <a href="math-worksheets.html" class="text-indigo-600 font-bold">Kids Math</a>
+        <a href="word-search.html" class="hover:text-indigo-600 transition">Word Search</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Adsterra 728x90 Banner -->
+  <div class="no-print max-w-4xl mx-auto px-4 pt-4 text-center">
+    <div class="min-h-[90px] bg-white border border-dashed border-slate-300 rounded-lg flex items-center justify-center text-xs text-slate-400">
+      <!-- PASTE YOUR ADSTERRA 728x90 BANNER SCRIPT HERE -->
+      Advertisement Space (728x90)
+    </div>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <div class="no-print mb-6">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kids Math & Counting Worksheet Generator</h1>
+      <p class="text-slate-600 text-sm mt-1">Generate fresh, randomized counting, addition, and subtraction sheets with one click.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Controls -->
+      <div class="no-print lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div>
+          <label for="mathTopic" class="block text-sm font-bold text-slate-800 mb-1">Math Skill / Topic</label>
+          <select id="mathTopic" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white font-semibold">
+            <option value="counting" selected>Picture Counting (Ages 3–6)</option>
+            <option value="addition">Addition (+) Practice</option>
+            <option value="subtraction">Subtraction (−) Practice</option>
+            <option value="mixed">Mixed Addition & Subtraction</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="maxNumber" class="block text-xs font-bold text-slate-700 mb-1">Number Range</label>
+            <select id="maxNumber" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white font-medium">
+              <option value="10" selected>Up to 10 (Pre-K / K)</option>
+              <option value="20">Up to 20 (Grade 1)</option>
+              <option value="50">Up to 50 (Grade 2)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="problemCount" class="block text-xs font-bold text-slate-700 mb-1">Problems per Page</label>
+            <select id="problemCount" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white font-medium">
+              <option value="10">10 Problems (Big Print)</option>
+              <option value="16" selected>16 Problems (Standard)</option>
+              <option value="20">20 Problems (Drill)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-1">
+          <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+            <input id="showAnswers" type="checkbox" checked class="rounded text-indigo-600 w-4 h-4" />
+            <span>Include Answer Key at bottom of sheet</span>
+          </label>
+        </div>
+
+        <button onclick="generateMath()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-extrabold py-2.5 px-4 rounded-xl shadow-sm transition">
+          🔄 Generate New Math Problems
+        </button>
+
+        <div class="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="window.print()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition">
+            🖨️ Print Worksheet
+          </button>
+          <button id="downloadPdfBtn" onclick="downloadPdf()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition">
+            ⬇️ Download PDF
+          </button>
+        </div>
+
+        <!-- Adsterra 300x250 Sidebar Banner -->
+        <div class="pt-2">
+          <div class="min-h-[250px] bg-slate-50 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400">
+            <!-- PASTE YOUR ADSTERRA 300x250 BANNER SCRIPT HERE -->
+            Advertisement Space (300x250)
+          </div>
+        </div>
+      </div>
+
+      <!-- Live A4 Preview -->
+      <div class="lg:col-span-7 flex justify-center">
+        <div id="printWrapper" class="bg-white shadow-xl border border-slate-300 rounded-lg overflow-hidden w-full max-w-[620px]">
+          <svg id="worksheetSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" class="w-full h-auto block bg-white"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Guide -->
+    <section class="no-print bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-10 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">Building Early Number Sense with Printable Math Drills</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Start younger learners with <strong>Picture Counting</strong> so they connect quantities with written numerals. Once confident up to 10, switch to <strong>Addition</strong> and <strong>Subtraction</strong> with the optional bottom answer key for quick checking by parents and teachers.
+      </p>
+    </section>
+  </main>
+
+  <footer class="no-print bg-white border-t border-slate-200 py-6 mt-10 text-center text-xs text-slate-500">
+    <p>© 2026 FreeKidsWorksheets.pages.dev – Free Printable Kids Learning Worksheets.</p>
+  </footer>
+
+  <script>
+    const svg = document.getElementById('worksheetSvg');
+    const mathTopic = document.getElementById('mathTopic');
+    const maxNumber = document.getElementById('maxNumber');
+    const problemCount = document.getElementById('problemCount');
+    const showAnswers = document.getElementById('showAnswers');
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function drawMiniShape(type, cx, cy, r, color) {
+      if (type === 0) {
+        // Circle / Apple
+        return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}" />`;
+      } else if (type === 1) {
+        // Rounded Square
+        return `<rect x="${cx - r}" y="${cy - r}" width="${r * 2}" height="${r * 2}" rx="4" fill="${color}" />`;
+      } else if (type === 2) {
+        // Triangle
+        return `<polygon points="${cx},${cy - r} ${cx + r},${cy + r} ${cx - r},${cy + r}" fill="${color}" />`;
+      } else {
+        // Diamond
+        return `<polygon points="${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}" fill="${color}" />`;
+      }
+    }
+
+    function generateMath() {
+      const topic = mathTopic.value;
+      const maxVal = parseInt(maxNumber.value, 10);
+      const count = topic === 'counting' ? 10 : parseInt(problemCount.value, 10);
+
+      let out = `<rect x="0" y="0" width="794" height="1123" fill="#ffffff" />`;
+      out += `<rect x="28" y="28" width="738" height="1067" rx="18" fill="none" stroke="#94a3b8" stroke-width="2.5" />`;
+      out += `<rect x="36" y="36" width="722" height="1051" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6,6" />`;
+
+      // Header
+      out += `<text x="65" y="80" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#334155">Name: _________________________</text>`;
+      out += `<text x="520" y="80" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#334155">Score: ______ / ${count}</text>`;
+
+      const titles = {
+        counting: 'Count the Shapes and Write the Number!',
+        addition: 'Addition Practice – Solve Each Problem!',
+        subtraction: 'Subtraction Practice – Solve Each Problem!',
+        mixed: 'Mixed Addition & Subtraction Practice!'
+      };
+      out += `<text x="397" y="124" text-anchor="middle" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="22" font-weight="bold" fill="#4f46e5">${titles[topic]}</text>`;
+
+      const answers = [];
+      const colors = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];
+
+      if (topic === 'counting') {
+        // 5 rows x 2 columns = 10 counting boxes
+        const cols = 2;
+        const rows = 5;
+        const boxW = 315;
+        const boxH = 148;
+
+        for (let i = 0; i < 10; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const x = 65 + c * 349;
+          const y = 152 + r * 166;
+          const qty = randInt(1, Math.min(maxVal, 12));
+          answers.push(`${i + 1}) ${qty}`);
+
+          out += `<rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" />`;
+          out += `<text x="${x + 14}" y="${y + 24}" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748b">#${i + 1}</text>`;
+
+          // Draw shapes in up to 2 rows of 6
+          const shapeType = i % 4;
+          const shapeColor = colors[i % colors.length];
+          for (let s = 0; s < qty; s++) {
+            const sr = Math.floor(s / 6);
+            const sc = s % 6;
+            const cx = x + 36 + sc * 34;
+            const cy = y + 54 + sr * 44;
+            out += drawMiniShape(shapeType, cx, cy, 12, shapeColor);
+          }
+
+          // Answer Box on right side of card
+          out += `<rect x="${x + 245}" y="${y + 44}" width="54" height="58" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="2.2" />`;
+        }
+      } else {
+        // 2-column equation layout
+        const cols = 2;
+        const rows = Math.ceil(count / cols);
+        const startY = 175;
+        const availH = 810;
+        const rowGap = availH / rows;
+        const fontSize = count <= 10 ? 32 : (count <= 16 ? 27 : 24);
+
+        for (let i = 0; i < count; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const x = 75 + c * 345;
+          const y = startY + r * rowGap;
+
+          let op = '+';
+          if (topic === 'subtraction') op = '−';
+          else if (topic === 'mixed') op = Math.random() > 0.5 ? '+' : '−';
+
+          let a, b, ans;
+          if (op === '+') {
+            a = randInt(1, Math.max(2, maxVal - 1));
+            b = randInt(1, Math.max(1, maxVal - a));
+            ans = a + b;
+          } else {
+            a = randInt(2, maxVal);
+            b = randInt(1, a);
+            ans = a - b;
+          }
+          answers.push(`${i + 1}) ${ans}`);
+
+          out += `<rect x="${x - 10}" y="${y - 32}" width="315" height="${Math.min(64, rowGap - 12)}" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />`;
+          out += `<text x="${x + 6}" y="${y + 6}" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#94a3b8">${i + 1}.</text>`;
+          out += `<text x="${x + 42}" y="${y + 9}" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="${fontSize}" font-weight="bold" fill="#1e293b">${a}  ${op}  ${b}  =</text>`;
+          out += `<rect x="${x + 228}" y="${y - 22}" width="62" height="42" rx="8" fill="#ffffff" stroke="#6366f1" stroke-width="2" />`;
+        }
+      }
+
+      // Optional Answer Key Strip
+      if (showAnswers.checked) {
+        out += `<line x1="65" y1="1008" x2="729" y2="1008" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4" />`;
+        const half = Math.ceil(answers.length / 2);
+        const line1 = answers.slice(0, half).join('   •   ');
+        const line2 = answers.slice(half).join('   •   ');
+        out += `<text x="65" y="1028" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#475569">Answer Key:  <tspan font-weight="normal">${line1}</tspan></text>`;
+        if (line2) {
+          out += `<text x="135" y="1045" font-family="Arial, sans-serif" font-size="11" fill="#475569">${line2}</text>`;
+        }
+      }
+
+      out += `<text x="397" y="1076" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748b">FreeKidsWorksheets.pages.dev  •  More counting fun in "My First 123 Animal Safari" by N. H. Hasan</text>`;
+      svg.innerHTML = out;
+    }
+
+    function downloadPdf() {
+      const btn = document.getElementById('downloadPdfBtn');
+      const orig = btn.innerHTML;
+      btn.innerHTML = '⏳ Generating...';
+      btn.disabled = true;
+
+      const svgStr = new XMLSerializer().serializeToString(svg);
+      const url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }));
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 2480;
+        canvas.height = 3508;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
+        pdf.save(`kids-${mathTopic.value}-worksheet.pdf`);
+
+        URL.revokeObjectURL(url);
+        btn.innerHTML = orig;
+        btn.disabled = false;
+      };
+      img.src = url;
+    }
+
+    [mathTopic, maxNumber, problemCount, showAnswers].forEach(el => {
+      el.addEventListener('change', generateMath);
+    });
+
+    generateMath();
+  </script>
+  <!-- PASTE YOUR ADSTERRA SOCIAL BAR SCRIPT RIGHT BEFORE CLOSING BODY TAG -->
+</body>
+</html>

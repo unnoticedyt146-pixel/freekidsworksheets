@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Printable Alphabet Tracing Worksheets A–Z (PDF Generator)</title>
+  <meta name="description" content="Generate and print free A-Z alphabet tracing worksheets for preschool and kindergarten. Customize uppercase and lowercase dotted letters with primary handwriting lines." />
+  <meta name="keywords" content="alphabet tracing worksheets pdf, free letter tracing generator, printable abc worksheets, preschool alphabet practice, uppercase lowercase tracing" />
+  <link rel="canonical" href="https://freekidsworksheets.pages.dev/alphabet-tracing.html" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Free Printable Alphabet Tracing Worksheet Generator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <style>
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      #printWrapper {
+        display: block !important;
+        width: 210mm !important;
+        height: 296mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      #worksheetSvg { width: 210mm !important; height: 296mm !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased">
+
+  <!-- Navbar -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-extrabold text-indigo-600">
+        <span class="bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-base">ABC</span>
+        <span>FreeKidsWorksheets</span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-4 text-sm font-semibold text-slate-600">
+        <a href="name-tracing.html" class="hover:text-indigo-600 transition">Name Tracing</a>
+        <a href="alphabet-tracing.html" class="text-indigo-600 font-bold">Alphabet A–Z</a>
+        <a href="math-worksheets.html" class="hover:text-indigo-600 transition">Kids Math</a>
+        <a href="word-search.html" class="hover:text-indigo-600 transition">Word Search</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Adsterra 728x90 Banner -->
+  <div class="no-print max-w-4xl mx-auto px-4 pt-4 text-center">
+    <div class="min-h-[90px] bg-white border border-dashed border-slate-300 rounded-lg flex items-center justify-center text-xs text-slate-400">
+      <!-- PASTE YOUR ADSTERRA 728x90 BANNER SCRIPT HERE -->
+      Advertisement Space (728x90)
+    </div>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <div class="no-print mb-6">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Alphabet Tracing Worksheet Generator (A–Z)</h1>
+      <p class="text-slate-600 text-sm mt-1">Practice individual letters with phonics words or print a complete A–Z tracing sheet.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Controls -->
+      <div class="no-print lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div>
+          <label for="sheetMode" class="block text-sm font-bold text-slate-800 mb-1">Worksheet Mode</label>
+          <select id="sheetMode" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white font-semibold">
+            <option value="single" selected>Single Letter Focus (with Phonics Word)</option>
+            <option value="full">Full A–Z Alphabet Overview Sheet</option>
+          </select>
+        </div>
+
+        <div id="letterSelectWrapper">
+          <label for="letterSelect" class="block text-sm font-bold text-slate-800 mb-1">Choose Letter (A–Z)</label>
+          <select id="letterSelect" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base bg-white font-bold text-indigo-700"></select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="caseOption" class="block text-xs font-bold text-slate-700 mb-1">Letter Case</label>
+            <select id="caseOption" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white font-medium">
+              <option value="both" selected>Both (Aa)</option>
+              <option value="upper">Uppercase (A)</option>
+              <option value="lower">Lowercase (a)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="traceStyle" class="block text-xs font-bold text-slate-700 mb-1">Tracing Style</label>
+            <select id="traceStyle" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white font-medium">
+              <option value="dotted" selected>Dotted Letters</option>
+              <option value="outline">Hollow Outline</option>
+              <option value="faded">Light Gray Trace</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+            <input id="primaryLines" type="checkbox" checked class="rounded text-indigo-600 w-4 h-4" />
+            <span>Show Primary 3-Line Guides (Red/Blue)</span>
+          </label>
+          <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+            <input id="solidModel" type="checkbox" checked class="rounded text-indigo-600 w-4 h-4" />
+            <span>Make first letter in each row solid</span>
+          </label>
+        </div>
+
+        <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="window.print()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition">
+            🖨️ Print Worksheet
+          </button>
+          <button id="downloadPdfBtn" onclick="downloadPdf()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition">
+            ⬇️ Download PDF
+          </button>
+        </div>
+
+        <!-- Adsterra 300x250 Sidebar Banner -->
+        <div class="pt-2">
+          <div class="min-h-[250px] bg-slate-50 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400">
+            <!-- PASTE YOUR ADSTERRA 300x250 BANNER SCRIPT HERE -->
+            Advertisement Space (300x250)
+          </div>
+        </div>
+      </div>
+
+      <!-- Live A4 Preview -->
+      <div class="lg:col-span-7 flex justify-center">
+        <div id="printWrapper" class="bg-white shadow-xl border border-slate-300 rounded-lg overflow-hidden w-full max-w-[620px]">
+          <svg id="worksheetSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" class="w-full h-auto block bg-white"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Guide -->
+    <section class="no-print bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-10 space-y-3">
+      <h2 class="text-xl font-extrabold text-slate-900">Preschool & Kindergarten Letter Tracing Tips</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Mastering both uppercase and lowercase letters prepares early learners for fluent reading and writing. Use <strong>Single Letter Focus</strong> when introducing one letter per week alongside its phonics sound, or print the <strong>Full A–Z Overview Sheet</strong> for daily alphabet warm-ups.
+      </p>
+    </section>
+  </main>
+
+  <footer class="no-print bg-white border-t border-slate-200 py-6 mt-10 text-center text-xs text-slate-500">
+    <p>© 2026 FreeKidsWorksheets.pages.dev – Free Printable Kids Learning Worksheets.</p>
+  </footer>
+
+  <script>
+    const PHONICS = {
+      A: 'Apple', B: 'Bear', C: 'Cat', D: 'Dog', E: 'Elephant', F: 'Fish',
+      G: 'Giraffe', H: 'Horse', I: 'Igloo', J: 'Jellyfish', K: 'Kite', L: 'Lion',
+      M: 'Monkey', N: 'Nest', O: 'Owl', P: 'Penguin', Q: 'Queen', R: 'Rabbit',
+      S: 'Sun', T: 'Tiger', U: 'Umbrella', V: 'Violin', W: 'Whale', X: 'Xylophone',
+      Y: 'Yak', Z: 'Zebra'
+    };
+
+    const svg = document.getElementById('worksheetSvg');
+    const sheetMode = document.getElementById('sheetMode');
+    const letterSelect = document.getElementById('letterSelect');
+    const letterSelectWrapper = document.getElementById('letterSelectWrapper');
+    const caseOption = document.getElementById('caseOption');
+    const traceStyle = document.getElementById('traceStyle');
+    const primaryLines = document.getElementById('primaryLines');
+    const solidModel = document.getElementById('solidModel');
+
+    // Populate A-Z Dropdown
+    Object.keys(PHONICS).forEach(ch => {
+      const opt = document.createElement('option');
+      opt.value = ch;
+      opt.textContent = `${ch} ${ch.toLowerCase()}  —  ${PHONICS[ch]}`;
+      letterSelect.appendChild(opt);
+    });
+
+    function getStyleAttrs(isSolid) {
+      if (isSolid) return `fill="#1e293b" stroke="none"`;
+      if (traceStyle.value === 'dotted') {
+        return `fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="3.2, 3.5" stroke-linecap="round"`;
+      }
+      if (traceStyle.value === 'outline') {
+        return `fill="none" stroke="#475569" stroke-width="1.4"`;
+      }
+      return `fill="#cbd5e1" stroke="none"`;
+    }
+
+    function drawGuideLines(x1, x2, baselineY, size) {
+      if (!primaryLines.checked) {
+        return `<line x1="${x1}" y1="${baselineY}" x2="${x2}" y2="${baselineY}" stroke="#64748b" stroke-width="1.6" />`;
+      }
+      const topY = baselineY - size * 0.72;
+      const midY = baselineY - size * 0.36;
+      return `
+        <line x1="${x1}" y1="${topY}" x2="${x2}" y2="${topY}" stroke="#60a5fa" stroke-width="1.5" />
+        <line x1="${x1}" y1="${midY}" x2="${x2}" y2="${midY}" stroke="#f87171" stroke-width="1.3" stroke-dasharray="5,5" />
+        <line x1="${x1}" y1="${baselineY}" x2="${x2}" y2="${baselineY}" stroke="#3b82f6" stroke-width="1.8" />
+      `;
+    }
+
+    function renderAlphabet() {
+      const mode = sheetMode.value;
+      letterSelectWrapper.style.display = mode === 'single' ? 'block' : 'none';
+
+      let out = `<rect x="0" y="0" width="794" height="1123" fill="#ffffff" />`;
+      out += `<rect x="28" y="28" width="738" height="1067" rx="18" fill="none" stroke="#94a3b8" stroke-width="2.5" />`;
+      out += `<rect x="36" y="36" width="722" height="1051" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6,6" />`;
+
+      // Header
+      out += `<text x="65" y="80" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#334155">Name: _________________________</text>`;
+      out += `<text x="520" y="80" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#334155">Date: ______________</text>`;
+
+      if (mode === 'single') {
+        const up = letterSelect.value;
+        const lo = up.toLowerCase();
+        const word = PHONICS[up];
+
+        // Showcase Banner Box
+        out += `<rect x="65" y="105" width="664" height="125" rx="16" fill="#eef2ff" stroke="#c7d2fe" stroke-width="2" />`;
+        out += `<circle cx="145" cy="167" r="46" fill="#4f46e5" />`;
+        out += `<text x="145" y="184" text-anchor="middle" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="48" font-weight="bold" fill="#ffffff">${up}${lo}</text>`;
+        out += `<text x="225" y="158" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="34" font-weight="bold" fill="#1e293b">${up} is for ${word}</text>`;
+        out += `<text x="225" y="192" font-family="Arial, sans-serif" font-size="16" fill="#475569">Say the sound of letter "${up}", then trace the letters carefully below!</text>`;
+
+        // 6 Practice Rows
+        const rowConfigs = [];
+        if (caseOption.value === 'upper') {
+          rowConfigs.push(up, up, up, up, up, word);
+        } else if (caseOption.value === 'lower') {
+          rowConfigs.push(lo, lo, lo, lo, lo, word.toLowerCase());
+        } else {
+          rowConfigs.push(up, up, lo, lo, `${up}${lo}`, word);
+        }
+
+        const startY = 305;
+        const spacing = 122;
+        const size = 62;
+
+        rowConfigs.forEach((token, rIdx) => {
+          const baseY = startY + rIdx * spacing;
+          out += drawGuideLines(65, 729, baseY, size);
+
+          const isWordRow = token.length > 2;
+          const cols = isWordRow ? 3 : (token.length === 2 ? 5 : 7);
+          const colStep = 640 / cols;
+
+          for (let c = 0; c < cols; c++) {
+            const x = 80 + c * colStep;
+            const isSolid = solidModel.checked && c === 0;
+            const fontSize = isWordRow ? 46 : size;
+            out += `<text x="${x}" y="${baseY - 2}" font-family="'Arial Rounded MT Bold', 'Comic Sans MS', Arial, sans-serif" font-size="${fontSize}" font-weight="bold" ${getStyleAttrs(isSolid)}>${token}</text>`;
+          }
+        });
+
+      } else {
+        // Full A-Z Overview Sheet (9 rows x 3 columns)
+        out += `<text x="397" y="122" text-anchor="middle" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="22" font-weight="bold" fill="#4f46e5">Complete A–Z Alphabet Tracing Practice</text>`;
+        const letters = Object.keys(PHONICS);
+        const startY = 200;
+        const rowGap = 95;
+        const colWidth = 225;
+        const size = 46;
+
+        for (let r = 0; r < 9; r++) {
+          const baseY = startY + r * rowGap;
+          out += drawGuideLines(65, 729, baseY, size);
+
+          for (let c = 0; c < 3; c++) {
+            const idx = r * 3 + c;
+            if (idx >= letters.length) break;
+            const ch = letters[idx];
+            const display = caseOption.value === 'upper' ? ch : (caseOption.value === 'lower' ? ch.toLowerCase() : `${ch}${ch.toLowerCase()}`);
+            const x = 85 + c * colWidth;
+            const isSolid = solidModel.checked && idx === 0;
+            out += `<text x="${x}" y="${baseY - 2}" font-family="'Arial Rounded MT Bold', 'Comic Sans MS', Arial, sans-serif" font-size="${size}" font-weight="bold" ${getStyleAttrs(isSolid)}>${display}</text>`;
+          }
+        }
+      }
+
+      out += `<text x="397" y="1076" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748b">FreeKidsWorksheets.pages.dev  •  Explore "My First ABC Adventure" by N. H. Hasan on Amazon</text>`;
+      svg.innerHTML = out;
+    }
+
+    function downloadPdf() {
+      const btn = document.getElementById('downloadPdfBtn');
+      const orig = btn.innerHTML;
+      btn.innerHTML = '⏳ Generating...';
+      btn.disabled = true;
+
+      const svgStr = new XMLSerializer().serializeToString(svg);
+      const url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }));
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 2480;
+        canvas.height = 3508;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
+        const label = sheetMode.value === 'single' ? `letter-${letterSelect.value.toLowerCase()}` : 'full-alphabet-a-z';
+        pdf.save(`${label}-tracing-worksheet.pdf`);
+
+        URL.revokeObjectURL(url);
+        btn.innerHTML = orig;
+        btn.disabled = false;
+      };
+      img.src = url;
+    }
+
+    [sheetMode, letterSelect, caseOption, traceStyle, primaryLines, solidModel].forEach(el => {
+      el.addEventListener('change', renderAlphabet);
+    });
+
+    renderAlphabet();
+  </script>
+  <!-- PASTE YOUR ADSTERRA SOCIAL BAR SCRIPT RIGHT BEFORE CLOSING BODY TAG -->
+</body>
+</html>

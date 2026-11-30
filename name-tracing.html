@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Custom Name Tracing Worksheet Generator (Printable PDF)</title>
+  <meta name="description" content="Free printable custom name tracing worksheet generator for preschool and kindergarten. Type your child's name, customize ruled lines and dotted letters, and print or download A4 PDF instantly." />
+  <meta name="keywords" content="custom name tracing worksheet generator, free name tracing pdf, preschool name practice sheet, kindergarten handwriting generator, dotted name tracing" />
+  <link rel="canonical" href="https://freekidsworksheets.pages.dev/name-tracing.html" />
+
+  <!-- Tailwind CSS & jsPDF (for 300 DPI A4 PDF Download) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Free Custom Name Tracing Worksheet Generator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    /* Clean Print Rules: Prints ONLY the A4 Worksheet at Full Page */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #printWrapper {
+        display: block !important;
+        width: 210mm !important;
+        height: 296mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        overflow: hidden !important;
+      }
+      #worksheetSvg {
+        width: 210mm !important;
+        height: 296mm !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased">
+
+  <!-- Navbar -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-extrabold text-indigo-600">
+        <span class="bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-base">ABC</span>
+        <span>FreeKidsWorksheets</span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-4 text-sm font-semibold text-slate-600">
+        <a href="name-tracing.html" class="text-indigo-600 font-bold">Name Tracing</a>
+        <a href="alphabet-tracing.html" class="hover:text-indigo-600 transition">Alphabet A–Z</a>
+        <a href="math-worksheets.html" class="hover:text-indigo-600 transition">Kids Math</a>
+        <a href="word-search.html" class="hover:text-indigo-600 transition">Word Search</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Adsterra 728x90 Banner -->
+  <div class="no-print max-w-4xl mx-auto px-4 pt-4 text-center">
+    <div class="min-h-[90px] bg-white border border-dashed border-slate-300 rounded-lg flex items-center justify-center text-xs text-slate-400">
+      <!-- PASTE YOUR ADSTERRA 728x90 BANNER SCRIPT HERE -->
+      Advertisement Space (728x90)
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <div class="no-print mb-6">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Custom Name Tracing Worksheet Generator</h1>
+      <p class="text-slate-600 text-sm mt-1">Type a child's name or sight words below to create an instant printable A4 handwriting sheet.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Controls Panel -->
+      <div class="no-print lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div>
+          <label for="nameInput" class="block text-sm font-bold text-slate-800 mb-1">
+            Child's Name or Custom Words
+          </label>
+          <input
+            id="nameInput"
+            type="text"
+            value="Emma Grace"
+            maxlength="45"
+            placeholder="e.g. Noah, Sophia, Liam"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <p class="text-xs text-slate-400 mt-1">Tip: Separate multiple words with commas (e.g., Cat, Dog, Sun) to practice different words on each row.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="traceStyle" class="block text-xs font-bold text-slate-700 mb-1">Tracing Style</label>
+            <select id="traceStyle" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white font-medium">
+              <option value="dotted" selected>Dotted Letters</option>
+              <option value="outline">Hollow Bubble Outline</option>
+              <option value="faded">Light Gray Trace</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="lineStyle" class="block text-xs font-bold text-slate-700 mb-1">Guideline Style</label>
+            <select id="lineStyle" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white font-medium">
+              <option value="primary" selected>Primary 3-Line (Red/Blue)</option>
+              <option value="single">Simple Bottom Line</option>
+              <option value="none">No Lines (Blank)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="rowCount" class="block text-xs font-bold text-slate-700 mb-1">
+              Practice Rows: <span id="rowCountVal" class="text-indigo-600">7</span>
+            </label>
+            <input id="rowCount" type="range" min="4" max="9" value="7" class="w-full accent-indigo-600" />
+          </div>
+
+          <div>
+            <label for="fontSize" class="block text-xs font-bold text-slate-700 mb-1">
+              Letter Size: <span id="fontSizeVal" class="text-indigo-600">54</span>px
+            </label>
+            <input id="fontSize" type="range" min="38" max="68" value="54" class="w-full accent-indigo-600" />
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+            <input id="solidTopRow" type="checkbox" checked class="rounded text-indigo-600 w-4 h-4" />
+            <span>Make Row 1 solid (as a visual model)</span>
+          </label>
+          <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+            <input id="showHeader" type="checkbox" checked class="rounded text-indigo-600 w-4 h-4" />
+            <span>Include "Name & Date" header at top</span>
+          </label>
+          <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+            <input id="lastBlankRow" type="checkbox" checked class="rounded text-indigo-600 w-4 h-4" />
+            <span>Leave bottom row blank for solo writing</span>
+          </label>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="window.print()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+            <span>🖨️ Print Worksheet</span>
+          </button>
+          <button id="downloadPdfBtn" onclick="downloadPdf()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+            <span>⬇️ Download PDF</span>
+          </button>
+        </div>
+
+        <!-- Adsterra 300x250 Sidebar Banner -->
+        <div class="pt-2">
+          <div class="min-h-[250px] bg-slate-50 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400">
+            <!-- PASTE YOUR ADSTERRA 300x250 BANNER SCRIPT HERE -->
+            Advertisement Space (300x250)
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Live A4 Preview Panel -->
+      <div class="lg:col-span-7 flex justify-center">
+        <div id="printWrapper" class="bg-white shadow-xl border border-slate-300 rounded-lg overflow-hidden w-full max-w-[620px]">
+          <!-- A4 Aspect Ratio SVG (794 x 1123 at 96 DPI) -->
+          <svg id="worksheetSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" class="w-full h-auto block bg-white"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Content & Instructions Below Generator -->
+    <section class="no-print bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mt-10 space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-900">How to Use This Name Tracing Worksheet Generator</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Teaching children to recognize and write their own name is one of the most exciting milestones in Preschool and Kindergarten. Enter your child's name above, select <strong>Dotted Letters</strong> or <strong>Hollow Bubble Outline</strong>, and choose between classic 3-line primary handwriting rules or simple baseline guides.
+      </p>
+      <h3 class="text-base font-bold text-slate-800">Tips for Best Handwriting Practice</h3>
+      <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
+        <li>Keep <strong>Row 1 solid</strong> so beginners can see proper letter formation before tracing.</li>
+        <li>Use a thick triangular pencil or crayon for toddlers and Pre-K learners.</li>
+        <li>Leave the <strong>bottom row blank</strong> so kids can try writing their name independently from memory.</li>
+        <li>Laminate the printed A4 sheet and use a dry-erase marker for reusable daily practice!</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="no-print bg-white border-t border-slate-200 py-6 mt-10 text-center text-xs text-slate-500">
+    <p>© 2026 FreeKidsWorksheets.pages.dev – Free Printable Kids Learning Worksheets.</p>
+  </footer>
+
+  <script>
+    const svg = document.getElementById('worksheetSvg');
+    const nameInput = document.getElementById('nameInput');
+    const traceStyle = document.getElementById('traceStyle');
+    const lineStyle = document.getElementById('lineStyle');
+    const rowCount = document.getElementById('rowCount');
+    const fontSize = document.getElementById('fontSize');
+    const solidTopRow = document.getElementById('solidTopRow');
+    const showHeader = document.getElementById('showHeader');
+    const lastBlankRow = document.getElementById('lastBlankRow');
+
+    function escapeXml(str) {
+      return str.replace(/[<>&'"]/g, c => ({
+        '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'
+      }[c]));
+    }
+
+    function renderWorksheet() {
+      const rawText = nameInput.value.trim() || 'Emma Grace';
+      const words = rawText.includes(',')
+        ? rawText.split(',').map(w => w.trim()).filter(Boolean)
+        : [rawText];
+
+      const rows = parseInt(rowCount.value, 10);
+      const baseSize = parseInt(fontSize.value, 10);
+      document.getElementById('rowCountVal').textContent = rows;
+      document.getElementById('fontSizeVal').textContent = baseSize;
+
+      const style = traceStyle.value;
+      const guide = lineStyle.value;
+      const hasSolidTop = solidTopRow.checked;
+      const hasHeader = showHeader.checked;
+      const hasBlankLast = lastBlankRow.checked;
+
+      let out = '';
+
+      // White Background & Kid-Friendly Rounded Border
+      out += `<rect x="0" y="0" width="794" height="1123" fill="#ffffff" />`;
+      out += `<rect x="28" y="28" width="738" height="1067" rx="18" fill="none" stroke="#94a3b8" stroke-width="2.5" />`;
+      out += `<rect x="36" y="36" width="722" height="1051" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6,6" />`;
+
+      let startY = 95;
+
+      // Optional Name & Date Header
+      if (hasHeader) {
+        out += `<text x="65" y="82" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#334155">Name: _________________________</text>`;
+        out += `<text x="515" y="82" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#334155">Date: ______________</text>`;
+        out += `<text x="397" y="122" text-anchor="middle" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="22" font-weight="bold" fill="#4f46e5">Trace and Write Your Name!</text>`;
+        startY = 160;
+      }
+
+      const endY = 1035;
+      const availableHeight = endY - startY;
+      const rowSpacing = availableHeight / rows;
+
+      for (let i = 0; i < rows; i++) {
+        const currentWord = words[i % words.length];
+        // Auto-fit font size for very long names so text never overflows margins
+        const maxAllowedWidth = 650;
+        const estimatedCharWidth = baseSize * 0.58;
+        const fittedSize = (currentWord.length * estimatedCharWidth > maxAllowedWidth)
+          ? Math.floor(maxAllowedWidth / (currentWord.length * 0.58))
+          : baseSize;
+
+        const baselineY = startY + i * rowSpacing + fittedSize * 0.85;
+        const topLineY = baselineY - fittedSize * 0.72;
+        const midLineY = baselineY - fittedSize * 0.36;
+
+        // Draw Handwriting Guide Lines
+        if (guide === 'primary') {
+          // Top Blue Line
+          out += `<line x1="65" y1="${topLineY}" x2="729" y2="${topLineY}" stroke="#60a5fa" stroke-width="1.6" />`;
+          // Middle Dashed Red Line
+          out += `<line x1="65" y1="${midLineY}" x2="729" y2="${midLineY}" stroke="#f87171" stroke-width="1.4" stroke-dasharray="6,6" />`;
+          // Bottom Solid Blue Baseline
+          out += `<line x1="65" y1="${baselineY}" x2="729" y2="${baselineY}" stroke="#3b82f6" stroke-width="1.8" />`;
+        } else if (guide === 'single') {
+          out += `<line x1="65" y1="${baselineY}" x2="729" y2="${baselineY}" stroke="#64748b" stroke-width="1.8" />`;
+        }
+
+        // Skip text on last row if "blank solo row" is checked
+        if (hasBlankLast && i === rows - 1 && rows > 2) {
+          continue;
+        }
+
+        // Text Styling (Solid Top Model vs Tracing Style)
+        let textAttrs = '';
+        if (hasSolidTop && i === 0) {
+          textAttrs = `fill="#1e293b" stroke="none"`;
+        } else if (style === 'dotted') {
+          textAttrs = `fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="3.2, 3.5" stroke-linecap="round"`;
+        } else if (style === 'outline') {
+          textAttrs = `fill="none" stroke="#475569" stroke-width="1.4"`;
+        } else {
+          textAttrs = `fill="#cbd5e1" stroke="none"`;
+        }
+
+        out += `<text x="75" y="${baselineY - 2}" font-family="'Arial Rounded MT Bold', 'Comic Sans MS', Arial, sans-serif" font-size="${fittedSize}" font-weight="bold" letter-spacing="3" ${textAttrs}>${escapeXml(currentWord)}</text>`;
+      }
+
+      // Subtle Printable Footer + KDP Book Credit
+      out += `<text x="397" y="1076" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748b">FreeKidsWorksheets.pages.dev  •  More fun learning in "My First ABC Adventure" by N. H. Hasan</text>`;
+
+      svg.innerHTML = out;
+    }
+
+    // Export High-Resolution 300 DPI A4 PDF via Canvas + jsPDF
+    function downloadPdf() {
+      const btn = document.getElementById('downloadPdfBtn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span>⏳ Generating PDF...</span>';
+      btn.disabled = true;
+
+      const serializer = new XMLSerializer();
+      const svgString = serializer.serializeToString(svg);
+      const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      const img = new Image();
+      img.onload = function () {
+        // 300 DPI A4 dimensions: 2480 x 3508 px
+        const canvas = document.createElement('canvas');
+        canvas.width = 2480;
+        canvas.height = 3508;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+
+        const safeFileName = (nameInput.value.trim() || 'name-tracing')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '');
+        pdf.save(`${safeFileName}-tracing-worksheet.pdf`);
+
+        URL.revokeObjectURL(url);
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      };
+      img.src = url;
+    }
+
+    // Live Event Listeners
+    [nameInput, traceStyle, lineStyle, rowCount, fontSize, solidTopRow, showHeader, lastBlankRow].forEach(el => {
+      el.addEventListener('input', renderWorksheet);
+      el.addEventListener('change', renderWorksheet);
+    });
+
+    // Initial Render
+    renderWorksheet();
+  </script>
+
+  <!-- PASTE YOUR ADSTERRA SOCIAL BAR SCRIPT RIGHT BEFORE CLOSING BODY TAG -->
+</body>
+</html>

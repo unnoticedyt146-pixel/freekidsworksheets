@@ -57,11 +57,19 @@
     </div>
   </header>
 
-  <!-- Top Adsterra 728x90 Banner -->
-  <div class="no-print max-w-4xl mx-auto px-4 pt-4 text-center">
-    <div class="min-h-[90px] bg-white border border-dashed border-slate-300 rounded-lg flex items-center justify-center text-xs text-slate-400">
-      <!-- PASTE YOUR ADSTERRA 728x90 BANNER SCRIPT HERE -->
-      Advertisement Space (728x90)
+  <!-- Adsterra 728x90 Top Banner -->
+  <div class="no-print max-w-4xl mx-auto px-4 pt-4 flex justify-center overflow-x-auto">
+    <div class="min-h-[90px] flex items-center justify-center">
+      <script>
+        atOptions = {
+          'key' : '09fb9dcf9614c1344cae65e6d23a4bdc',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/09fb9dcf9614c1344cae65e6d23a4bdc"></script>
     </div>
   </div>
 
@@ -133,10 +141,18 @@
         </div>
 
         <!-- Adsterra 300x250 Sidebar Banner -->
-        <div class="pt-2">
-          <div class="min-h-[250px] bg-slate-50 border border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400">
-            <!-- PASTE YOUR ADSTERRA 300x250 BANNER SCRIPT HERE -->
-            Advertisement Space (300x250)
+        <div class="pt-2 flex justify-center">
+          <div class="min-h-[250px] flex items-center justify-center">
+            <script>
+              atOptions = {
+                'key' : 'e4656639ccaa648cf696b4e00c0f588c',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/e4656639ccaa648cf696b4e00c0f588c"></script>
           </div>
         </div>
       </div>
@@ -198,7 +214,6 @@
         .filter(w => w.length >= 2 && w.length <= size)
         .slice(0, 12);
 
-      // Sort longest words first for clean placement
       const words = [...new Set(rawWords)].sort((a, b) => b.length - a.length);
       const grid = Array.from({ length: size }, () => Array(size).fill(''));
       const solutionCells = new Set();
@@ -265,13 +280,11 @@
       out += `<rect x="28" y="28" width="738" height="1067" rx="18" fill="none" stroke="#94a3b8" stroke-width="2.5" />`;
       out += `<rect x="36" y="36" width="722" height="1051" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6,6" />`;
 
-      // Header
       out += `<text x="65" y="80" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#334155">Name: _________________________</text>`;
       out += `<text x="520" y="80" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#334155">Date: ______________</text>`;
       out += `<text x="397" y="128" text-anchor="middle" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="25" font-weight="bold" fill="#4f46e5">${escapeXml(title)}</text>`;
       out += `<text x="397" y="153" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#64748b">Find and circle all the hidden words listed in the Word Bank below!</text>`;
 
-      // Centered Square Grid
       const gridPixelSize = 560;
       const cellSize = gridPixelSize / size;
       const startX = (794 - gridPixelSize) / 2;
@@ -292,7 +305,6 @@
         }
       }
 
-      // Word Bank Box
       const bankY = 770;
       out += `<rect x="65" y="${bankY}" width="664" height="260" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />`;
       out += `<text x="397" y="${bankY + 34}" text-anchor="middle" font-family="'Arial Rounded MT Bold', Arial, sans-serif" font-size="18" font-weight="bold" fill="#334155">WORD BANK</text>`;
@@ -305,7 +317,6 @@
         const wx = 105 + col * 210;
         const wy = bankY + 84 + row * 44;
 
-        // Checkbox square + word
         out += `<rect x="${wx}" y="${wy - 16}" width="18" height="18" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.8" />`;
         out += `<text x="${wx + 28}" y="${wy}" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1e293b">${word}</text>`;
       });
@@ -352,6 +363,8 @@
 
     buildPuzzle();
   </script>
-  <!-- PASTE YOUR ADSTERRA SOCIAL BAR SCRIPT RIGHT BEFORE CLOSING BODY TAG -->
+
+  <!-- Adsterra Social Bar -->
+  <script data-cfasync="false" src="https://bauval.org/14/c7a54bce1e9efbb07fb72e026eeef2c1"></script>
 </body>
 </html>
